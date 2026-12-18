@@ -28,4 +28,8 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           message: "Moonbeam Gale Kernel"
           document: "kernel/out/arch/arm64/boot/Image.gz"
+       - name: compile OC version
+        run: |
+          curl -LSs "https://raw.githubusercontent.com/${{ github.repository_owner }}/linux_playground/refs/heads/private2/oc.sh" | bash
+
 
