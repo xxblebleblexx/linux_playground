@@ -1,5 +1,6 @@
 #configuration
 kernel_source=https://github.com/xxblebleblexx/android_kernel_xiaomi_gale.git
+Anykernel3=https://github.com/xxblebleblexx/Anykernel3-Moonbeam.git
 branch_kernel=refactor
 defconfig_path=arch/arm64/configs/moonbeam_defconfig
 defconfig=moonbeam_defconfig
@@ -11,6 +12,8 @@ export KBUILD_CFLAGS="-mllvm -enable-ml-inliner=release -mllvm -enable-ml-regall
 #Kernel clone
 git clone -b $branch_kernel --depth=1 $kernel_source kernel
 cd kernel
+#Anykernel3 Gale
+git clone -b gale --depth=1 $Anykernel3 mb-cip
 
 #BakaSU
 curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
@@ -27,3 +30,5 @@ curl -LSs "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/ke
 
 #Run compile
 make O=out ARCH=arm64 $defconfig; printf "n\n2\n\n\n\nY\n" | make -j$(nproc --all) CC=clang O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 LD=ld.lld AS=llvm-as AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump READELF=llvm-readelf STRIP=llvm-strip
+
+
