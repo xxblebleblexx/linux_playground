@@ -10,12 +10,15 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
       - name: Setup depencies and Toolchain
         run: |
           curl -LSs "https://raw.githubusercontent.com/${{ github.repository_owner }}/linux_playground/refs/heads/private2/toolchain.sh" | bash
+
       - name: Kernel setup and compile
         run: |
           curl -LSs "https://raw.githubusercontent.com/${{ github.repository_owner }}/linux_playground/refs/heads/private2/kernel.sh" | bash
+
       - name: Send Via Telegram
         uses: appleboy/telegram-action@v1
         with:
@@ -23,9 +26,11 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           message: "Moonbeam Gale Kernel non OC"
           document: "kernel/out/arch/arm64/boot/Image.gz"
-       - name: compile OC version
+
+      - name: compile OC version
         run: |
           curl -LSs "https://raw.githubusercontent.com/${{ github.repository_owner }}/linux_playground/refs/heads/private2/oc.sh" | bash
+
       - name: Send Via Telegram
         uses: appleboy/telegram-action@v1
         with:
@@ -33,4 +38,3 @@ jobs:
           token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           message: "Moonbeam Gale Kernel OC"
           document: "kernel/out/arch/arm64/boot/Image.gz"
-
