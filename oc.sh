@@ -1,7 +1,7 @@
-cd kernel
 #Toolchain export
 export PATH=$(pwd)/clang/bin:$PATH
 export KBUILD_CFLAGS="-mllvm -enable-ml-inliner=release -mllvm -enable-ml-regalloc=release"
+cd kernel
 #OC gpu 1,2Ghz commits
 wget https://github.com/deryardi73/android_kernel_xiaomi_fire/commit/6ea00082365d115b88fb14ba0f95c6c190fe0443.diff
 patch -p1 < 6ea00082365d115b88fb14ba0f95c6c190fe0443.diff
