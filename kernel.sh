@@ -30,4 +30,4 @@ curl -LSs "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/ke
 
 #Run compile
 make O=out ARCH=arm64 $defconfig; printf "n\n2\n\n\n\nY\n" | make -j$(nproc --all) CC=clang O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 LD=ld.lld AS=llvm-as AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump READELF=llvm-readelf STRIP=llvm-strip
-mv out/arch/arm64/boot/Image.gz mb-cip;cd mb-cip;zip -r9 ../mb_cip.zip *
+mv out/arch/arm64/boot/Image.gz mb-cip;cd mb-cip;zip -r9 ../mb-cip.zip *
