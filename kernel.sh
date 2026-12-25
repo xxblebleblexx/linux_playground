@@ -23,6 +23,8 @@ echo "CONFIG_KSU=y" >> $defconfig_path
 
 #manual hook
 echo "CONFIG_KSU_MANUAL_HOOK=y" >> $defconfig_path
+wget https://raw.githubusercontent.com/Moon-Playground/kernel_build/refs/heads/gale/patches/0001-gale-BakaSU-manual-hook.patch
+patch -p1 < 0001-gale-BakaSU-manual-hook.patch
 
 #Nomount driver
 echo "CONFIG_NOMOUNT=y" >> $defconfig_path
