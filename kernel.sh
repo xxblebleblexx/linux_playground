@@ -27,6 +27,10 @@ patch -p1 < 0001-Import-ssg-from-a05m.patch
 echo "CONFIG_MQ_IOSCHED_SSG=y" >> $defconfig_path
 echo "CONFIG_MQ_IOSCHED_SSG_CGROUP=y" >> $defconfig_path
 
+#Encore FAS
+curl -LSs "https://raw.githubusercontent.com/rem01project/encore_fas/refs/heads/main/kernel/tools/setup.sh" | bash
+echo "CONFIG_ENCORE_FAS=y" >> $defconfig_path
+
 #BakaSU
 echo "CONFIG_KSU=y" >> $defconfig_path
 curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
