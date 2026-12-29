@@ -23,6 +23,7 @@ echo "CONFIG_KSU=y" >> $defconfig_path
 #Encore FAS
 curl -LSs "https://raw.githubusercontent.com/rem01project/encore_fas/refs/heads/main/kernel/tools/setup.sh" | bash
 echo "CONFIG_ENCORE_FAS=y" >> $defconfig_path
+rm -rf encore_fas/kernel/kallrecon
 
 #manual hook
 echo "CONFIG_KSU_MANUAL_HOOK=y" >> $defconfig_path
