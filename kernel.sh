@@ -23,12 +23,8 @@ echo "CONFIG_KSU=y" >> $defconfig_path
 #Encore FAS
 curl -LSs "https://raw.githubusercontent.com/rem01project/encore_fas/refs/heads/main/kernel/tools/setup.sh" | bash
 echo "CONFIG_ENCORE_FAS=y" >> $defconfig_path
-sed -i -e '/include \$(fas_srcdir)\/kallrecon\/deps\.mk/d' \
-       -e '/encore_fas-y += \$(addprefix kallrecon\/,\$(DEPS_LIB_OBJS))/d' \
-       -e '/ccflags-y += -I\$(fas_srcdir)\/kallrecon\/\$(DEPS_LIB_INCS)/d' \
-       -e '/ccflags-y += -std=gnu11 -Wno-declaration-after-statement -Wno-unused-variable \\/{N;d;}' \
-       drivers/encore_fas/Makefile
-
+cd drivers/encore_fas/ ; git clone -b main --depth=1 https://github.com/Dere3046/KallRecon.git kallrecon
+cd ../../
 
 #manual hook
 echo "CONFIG_KSU_MANUAL_HOOK=y" >> $defconfig_path
