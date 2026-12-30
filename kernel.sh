@@ -25,6 +25,7 @@ curl -LSs "https://raw.githubusercontent.com/rem01project/encore_fas/refs/heads/
 echo "CONFIG_ENCORE_FAS=y" >> $defconfig_path
 echo "CONFIG_UPROBES=y" >> $defconfig_path
 cd drivers/encore_fas/ ; git clone -b main --depth=1 https://github.com/Dere3046/KallRecon.git kallrecon
+cd ../../
 
 #manual hook
 echo "CONFIG_KSU_MANUAL_HOOK=y" >> $defconfig_path
