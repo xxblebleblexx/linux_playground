@@ -25,14 +25,6 @@ curl -LSs "https://raw.githubusercontent.com/rem01project/encore_fas/refs/heads/
 echo "CONFIG_ENCORE_FAS=y" >> $defconfig_path
  echo "CONFIG_UPROBES=y" >> $defconfig_path
 cd drivers/encore_fas/ ; git clone -b main --depth=1 https://github.com/Dere3046/KallRecon.git kallrecon
-sed -i '/#include <linux\/linkage.h>/a \
-#ifndef SYM_FUNC_START\
-#define SYM_FUNC_START(name) ENTRY(name)\
-#endif\
-#ifndef SYM_FUNC_END\
-#define SYM_FUNC_END(name) ENDPROC(name)\
-#endif' drivers/encore_fas/kallrecon/lib/anchor.S
-cd ../../
 
 #manual hook
 echo "CONFIG_KSU_MANUAL_HOOK=y" >> $defconfig_path
