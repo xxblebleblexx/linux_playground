@@ -31,6 +31,8 @@ echo "CONFIG_MQ_IOSCHED_SSG_CGROUP=y" >> $defconfig_path
 curl -LSs "https://raw.githubusercontent.com/rem01project/encore_fas/refs/heads/main/kernel/tools/setup.sh" | bash
 echo "CONFIG_ENCORE_FAS=y" >> $defconfig_path
 echo "CONFIG_UPROBES=y" >> $defconfig_path
+cd drivers/encore_fas/ ; git clone -b main --depth=1 https://github.com/xxblebleblexx/KallRecon.git kallrecon
+cd ../../
 
 #BakaSU
 echo "CONFIG_KSU=y" >> $defconfig_path
