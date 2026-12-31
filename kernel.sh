@@ -1,7 +1,7 @@
 #configuration
 kernel_source=https://github.com/xxblebleblexx/android_kernel_xiaomi_gale.git
 Anykernel3=https://github.com/xxblebleblexx/Anykernel3-Moonbeam.git
-branch_kernel=cip
+branch_kernel=refactor
 defconfig_path=arch/arm64/configs/moonbeam_defconfig
 defconfig=moonbeam_defconfig
 
