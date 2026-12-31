@@ -1,7 +1,7 @@
 #configuration
 kernel_source=https://github.com/xxblebleblexx/android_kernel_xiaomi_gale.git
 Anykernel3=https://github.com/xxblebleblexx/Anykernel3-Moonbeam.git
-branch_kernel=refactor
+branch_kernel=cip
 defconfig_path=arch/arm64/configs/moonbeam_defconfig
 defconfig=moonbeam_defconfig
 
@@ -24,6 +24,7 @@ echo "CONFIG_KSU=y" >> $defconfig_path
 curl -LSs "https://raw.githubusercontent.com/rem01project/encore_fas/refs/heads/main/kernel/tools/setup.sh" | bash
 echo "CONFIG_ENCORE_FAS=y" >> $defconfig_path
 echo "CONFIG_UPROBES=y" >> $defconfig_path
+echo "CONFIG_SCHEDSTATS=y" >> $defconfig_path
 cd drivers/encore_fas/ ; git clone -b main --depth=1 https://github.com/Dere3046/KallRecon.git kallrecon
 cd ../../
 
